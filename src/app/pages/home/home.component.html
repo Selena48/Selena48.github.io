@@ -1,374 +1,160 @@
-<div class="portfolio-container">
-  <!-- Hero Section -->
-  <section id="my-resume" class="hero-section">
-    <div class="hero-inner">
+﻿<!-- Hero sur fond quadrillé léger -->
+<div class="hero-grid-bg py-8 sm:py-12">
+  <section aria-labelledby="home-hero-title" class="site-container site-grid items-center">
+    <div class="col-span-12 lg:col-span-7 flex flex-col">
+      <img src="../../../assets/home/Bonjour.svg" alt="Bonjour" class="w-[50%] h-auto sm:w-[40%]" />
+      <div class="flex flex-col gap-2">
+        <h1 id="home-hero-title">
+          {{ i18n.ui().home.heroPrefix }}
+          <span class="figma-selection my-1" [class]="frame">{{ i18n.ui().home.heroHighlight }}</span> <!-- surlignage effet -->
+          {{ i18n.ui().home.heroSuffix }}
+        </h1>
+        <p class="text-text-secondary max-w-xl">
+          {{ profile().intro }}
+        </p>
+      </div>
 
-      <!-- LEFT: Text content -->
-      <div class="hero-left">
-        <h2 class="hero-title">
-          Why create something beautiful if users are lost or frustrated?
+
+      <!-- Boutons CTA header -->
+      <div class="flex flex-wrap items-center pt-8 gap-4 pt-2">
+        <a routerLink="./" fragment="projects" class="btn btn-primary">
+          {{ i18n.ui().home.viewProjects }}
+        </a>
+        <a href="/CV_Selena-2026.pdf" target="_blank" class="btn btn-secondary">
+          {{ i18n.ui().home.resume }}
+          <ng-container [ngTemplateOutlet]="externalIcon" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Collage : trois dossiers à ouvrir -->
+    <div class="col-span-12 lg:col-span-5 flex justify-center lg:justify-end">
+      <app-folder-stage />
+    </div>
+  </section>
+</div>
+
+<div class="flex flex-col gap-24">
+
+  <!-- Projets sélectionnés + colonne Some notes -->
+  <section id="projects" aria-labelledby="home-projects-title" class="flex flex-col gap-8 bg-surface py-24">
+    <div class="site-container ">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h2 id="home-projects-title">
+          {{ i18n.ui().home.selectedProjects }}
         </h2>
-
-        <div>
-          <p>I combine UX/UI design, cognitive science and Computer science to create precise, creative, and
-            human-centered digital experiences.</p>
-          <p>Curious and persistent, I think the best experiences are the ones that feel effortless.</p>
-        </div>
-
-        <!-- Social Links -->
-        <div class="flex gap-4">
-          <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/s%C3%A9l%C3%A8na-boull%C3%A9e-8437bb237/" class="flex gap-2 items-center"
-            target="_blank">
-            <div class="bg-accent rounded-lg size-10 flex items-center justify-center shrink-0">
-              <img src="/assets/linkedin-icon.svg" alt="LinkedIn" class="size-5" />
-            </div>
-            <span class="link-underlined text-base-content">LinkedIn</span>
-          </a>
-
-          <!-- Email -->
-          <a href="mailto:selena.boullee@gmail.com" class="flex gap-2 items-center">
-            <div class=" bg-primary rounded-lg size-10 flex items-center justify-center shrink-0">
-              <img src="/assets/@.png" alt="Email" class="size-5" />
-            </div>
-            <span
-              class="link-underlined text-base-content break-all sm:break-normal">selena.boullee&#64;gmail.com</span>
-          </a>
-        </div>
       </div>
 
-      <!-- RIGHT: Decorative frames composition -->
-      <div class="hero-right">
-        <div class="frames-scene">
-          <!-- Frames -->
-          <img src="/svg-hero/frame-3-right.svg" alt="Right Frame" class="hero-svg hero-frame hero-frame-right" />
-          <img src="/svg-hero/frame-2-top.svg" alt="Photo Frame" class="hero-svg hero-frame hero-frame-top" />
-          <img src="/svg-hero/frame-1-left.svg" alt="Left Frame" class="hero-svg hero-frame hero-frame-left" />
+      <div class="flex flex-col gap-16">
+        @for (project of projects(); track project.slug; let i = $index) {
+        <div class="group/row site-grid items-center">
+          <div class="col-span-12 lg:col-span-9">
+            <app-project-card [project]="project">
+              @if (project.note) {
+              <button card-action type="button" class="btn btn-outline relative card-action lg:hidden"
+                aria-haspopup="dialog"
+                (click)="$event.stopPropagation(); openNote(project.note, ['trombone-blue', 'trombone-red', 'trombone-green'][i % 3])">
+                <img
+                  [src]="'../../../assets/home/' + ['trombone-blue', 'trombone-red', 'trombone-green'][i % 3] + '.svg'"
+                  alt="" aria-hidden="true" class="h-6 w-auto" />
+                {{ i18n.ui().home.someNotes }}
+              </button>
+              }
+            </app-project-card>
+          </div>
 
-          <!-- Background Stickers -->
-          <img src="/svg-hero/sun-gradient.svg" alt="" class="hero-svg hero-sun" />
-          <img src="/svg-hero/flower-gradient.svg" alt="" class="hero-svg hero-flower" />
-          <img src="/svg-hero/sparkle-gradient.svg" alt="" class="hero-svg hero-sparkle" />
-
-
-          <!-- Foreground Sticker: Cat -->
-          <img src="/svg-hero/cat-sticker.svg" alt="Cat Sticker" class="hero-svg hero-cat" />
+          @if (project.note) {
+          <!-- Desktop : colonne inchangée, masquée en dessous de lg -->
+          <aside class="hidden lg:flex col-span-3 flex-col gap-3 pt-2">
+            <img [src]="'../../../assets/home/' + ['trombone-blue', 'trombone-red', 'trombone-green'][i % 3] + '.svg'"
+              alt="" aria-hidden="true" class="h-16 w-auto self-start origin-top transition-[rotate] duration-300 group-hover/row:-rotate-12" />
+            <h3 class="text-18 font-bold text-text-primary">{{ i18n.ui().home.someNotes }}</h3>
+            <div class="note-slip transition-[rotate] duration-300 group-hover/row:rotate-0" [class]="i % 2 ? '-rotate-2' : 'rotate-2'">
+              <p>{{ project.note }}</p>
+            </div>
+          </aside>
+          }
         </div>
+        }
       </div>
-
     </div>
   </section>
 
-  <!-- Selected Works Section -->
-  <section id="works" class="portfolio-section">
-    <!-- Header -->
-    <div class="portfolio-section-header mb-8">
-      <h3 class="heading-1">Selected Works</h3>
+  <!-- Recommandations encadrées-->
+  <section aria-labelledby="home-recommendations-title" class="flex flex-col gap-8">
+    <div class="site-container">
+      <h2 id="home-recommendations-title">
+        {{ i18n.ui().home.recommendations }}
+      </h2>
+
+      <div class="flex flex-col gap-12 sm:flex-row sm:gap-6">
+
+
+        @for (reco of recommendations(); track reco.author; let i = $index) {
+        <div class="col-span-12 md:col-span-6 flex flex-col gap-2 w-full">
+
+          <article class="reco rounded-card p-6 bg-cover bg-center bg-no-repeat h-full" [class.pattern-yellow]="i === 0"
+            [class.pattern-red]="i !== 0">
+            <div class="bg-surface rounded-sm p-4 h-full">
+              <blockquote class="flex flex-col gap-3">
+                @for (paragraph of reco.quote; track paragraph) {
+                <p>{{ paragraph }}</p>
+                }
+              </blockquote>
+            </div>
+            <span aria-hidden="true" class="reco-quote reco-quote-open" [class.quote-blue]="i === 0"
+              [class.quote-green]="i !== 0">“</span>
+            <span aria-hidden="true" class="reco-quote reco-quote-close" [class.quote-blue]="i === 0"
+              [class.quote-green]="i !== 0">”</span>
+          </article>
+
+          <footer class="flex items-center gap-2 px-2 pt-2">
+            @if (reco.avatar) {
+            <img [src]="reco.avatar" alt="" width="48" height="48" class="reco-avatar" />
+            } @else {
+            <div aria-hidden="true"
+              class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-semibold flex items-center justify-center shrink-0">
+              {{ getInitials(reco.author) }}
+            </div>
+            }
+            <div class="flex flex-col">
+              <p class="text-14 font-semibold text-text-primary">{{ reco.author }} · {{ reco.company }}</p>
+              <p class="text-12 text-text-secondary">{{ reco.role }}</p>
+            </div>
+          </footer>
+
+        </div>
+        }
+
+
+      </div>
     </div>
 
-    <!-- 2x2 Project Mosaic Grid -->
-    <div class="project-mosaic-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 auto-rows-fr">
-
-      <!-- 1. LightCrowd Project -->
-      <div class="project-card" style="position: relative;">
-        <!-- Academic sticker badge -->
-        <div class="academic-badge">
-          <span>Academic<br>Project</span>
-        </div>
-        <app-hero-lightcrowd class="project-banner block w-full h-[340px] shrink-0 rounded-3xl overflow-hidden"
-          [hostClasses]="'w-full h-full rounded-3xl overflow-hidden'">
-          <div class="h-full w-full flex flex-col items-center justify-center text-center p-8 md:p-12">
-            <div
-              class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-xs">
-              <span>UX Research • Product Design • IoT</span>
-            </div>
-            <h3 class="heading-3 md:text-3xl text-white font-bold leading-tight max-w-md">
-              LightCrowd : When light<br>becomes <span
-                class="bg-clip-text text-transparent bg-linear-to-r from-secondary-content to-primary-content">language</span>
-            </h3>
-          </div>
-        </app-hero-lightcrowd>
-
-        <div class="project-card-info flex-1 flex flex-col justify-between md:gap-2">
-          <p class="project-card-desc body-muted leading-relaxed flex items-start">
-            A connected bracelet transforming crowds into supportive communities through universal light signals
-          </p>
-
-          <div class="project-card-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <div class="flex items-start gap-4 flex-1">
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Challenge</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">Anxiety and invisibility
-                  in dense crowds at concerts</p>
-              </div>
-              <div class="h-10 w-px bg-base-content/15 shrink-0 self-center"></div>
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Impact</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">Universal signaling
-                  system for distress and group reconnection</p>
-              </div>
-            </div>
-
-            <div class="shrink-0">
-              <a [routerLink]="'/lightcrowd'" class="btn-case-study">
-                <span>Case study</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Pluka Project -->
-      <div class="project-card">
-        <app-hero-pluka class="project-banner block w-full h-[340px] shrink-0 rounded-3xl overflow-hidden"
-          [hostClasses]="'w-full h-full rounded-3xl overflow-hidden'">
-          <div class="h-full w-full flex flex-col items-center justify-center text-center p-8 md:p-12">
-            <div
-              class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-xs">
-              <span>UX Research • UI Design • Health Tech • Web App</span>
-            </div>
-            <h3 class="heading-3 md:text-3xl text-white font-bold leading-tight max-w-md">
-              Pluka – Bringing Science-<br>Based Wellness to the Public
-            </h3>
-          </div>
-        </app-hero-pluka>
-
-        <div class="project-card-info flex-1 flex flex-col justify-between md:gap-2">
-          <p class="project-card-desc body-muted leading-relaxed flex items-start">
-            Transforming a professional health app into an accessible lifestyle experience (2024–2025)
-          </p>
-
-          <div class="project-card-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <div class="flex items-start gap-4 flex-1">
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Challenge</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">Translating clinical
-                  rigor into human-centered experience</p>
-              </div>
-              <div class="h-10 w-px bg-base-content/15 shrink-0 self-center"></div>
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Impact</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">From B2B expert tool to
-                  consumer-friendly health companion</p>
-              </div>
-            </div>
-
-            <div class="shrink-0">
-              <a [routerLink]="'/pluka'" class="btn-case-study">
-                <span>Case study</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Anthropophonie Project -->
-      <div class="project-card" style="position: relative;">
-        <!-- Academic sticker badge -->
-        <div class="academic-badge">
-          <span>Academic<br>Project</span>
-        </div>
-        <app-hero-anthropophonie class="project-banner block w-full h-[340px] shrink-0 rounded-3xl overflow-hidden"
-          [hostClasses]="'w-full h-full rounded-3xl overflow-hidden'">
-          <div class="h-full w-full flex flex-col items-center justify-center text-center p-8 md:p-12">
-            <div
-              class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-xs">
-              <span>UX Research • Product Design • Sensory Design</span>
-            </div>
-            <h3 class="heading-3 md:text-3xl text-white font-bold leading-tight max-w-md">
-              Anthropophonie : When silence becomes listening
-            </h3>
-          </div>
-        </app-hero-anthropophonie>
-
-        <div class="project-card-info flex-1 flex flex-col justify-between md:gap-2">
-          <p class="project-card-desc body-muted leading-relaxed flex items-start">
-            Reconnecting Humans and Nature Through Sound : Rethinking student acoustic comfort on campus (2030)
-          </p>
-
-          <div class="project-card-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <div class="flex items-start gap-4 flex-1">
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Challenge</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">90dB noise pollution
-                  creating stress and acoustic exhaustion</p>
-              </div>
-              <div class="h-10 w-px bg-base-content/15 shrink-0 self-center"></div>
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Impact</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">Collective awareness
-                  through sensory design without blame</p>
-              </div>
-            </div>
-
-            <div class="shrink-0">
-              <a [routerLink]="'/anthropophonie'" class="btn-case-study">
-                <span>Case study</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. DELMIA AI Project -->
-      <div class="project-card">
-        <div
-          class="project-banner block w-full h-[340px] shrink-0 rounded-3xl bg-gradient-to-br from-[#0f0c29] via-[#1a1640] to-[#0d1b2a] flex flex-col items-center justify-center text-center p-8 md:p-12 relative overflow-hidden shadow-xs">
-          <!-- Decorative blobs -->
-          <div
-            class="absolute top-[-2rem] right-[-2rem] w-40 h-40 rounded-full bg-[#6C63FF]/20 blur-3xl pointer-events-none">
-          </div>
-          <div
-            class="absolute bottom-[-1rem] left-[-1rem] w-32 h-32 rounded-full bg-[#00C9A7]/15 blur-2xl pointer-events-none">
-          </div>
-          <div class="h-full w-full flex flex-col items-center justify-center text-center p-8 md:p-12 relative z-10">
-            <div
-              class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium text-white/90 bg-white/10 backdrop-blur-md border border-white/15 mb-6 shadow-xs">
-              <span>UX Research • AI Design • Design Systems</span>
-            </div>
-            <h3 class="heading-3 md:text-3xl text-white font-bold leading-tight max-w-md">
-              Designing for AI,<br>designing <span
-                class="bg-clip-text text-transparent bg-linear-to-r from-[#a78bfa] to-[#34d399]">with AI</span>
-            </h3>
-          </div>
-        </div>
-
-        <div class="project-card-info flex-1 flex flex-col justify-between md:gap-2">
-          <p class="project-card-desc body-muted leading-relaxed flex items-start">
-            Structuring Virtual Companion experiences at DELMIA while testing how generative tools can speed up mockup
-            production.
-          </p>
-
-          <div class="project-card-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <div class="flex items-start gap-4 flex-1">
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Challenge</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">Designing AI assistants
-                  without user access or stable guidelines</p>
-              </div>
-              <div class="h-10 w-px bg-base-content/15 shrink-0 self-center"></div>
-              <div class="flex-1">
-                <p class="font-bold text-sm">The Impact</p>
-                <p class="body-muted text-xs leading-relaxed min-h-[3.25rem] flex items-start">Reusable AI guidelines
-                  and proof that documentation makes agents more predictable</p>
-              </div>
-            </div>
-
-            <div class="shrink-0">
-              <a [routerLink]="'/delmia-ai'" class="btn-case-study">
-                <span>Case study</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cohabitation Project (Masqué en réserve)
-      <div>
-        <app-hero-cohabitation [hostClasses]="'rounded'">
-          <div class="relative">
-            <div class="flex flex-col md:flex-row gap-8 items-start justify-between p-8 md:p-12 lg:p-16 relative z-1">
-              <div class="flex flex-col gap-8">
-                <div class="alert alert-sm alert-info w-fit">
-                  <span>UX Research</span>
-                </div>
-                <div>
-                  <h3 class="heading-3 leading-[1.1] mb-2.5 bg-clip-text bg-gradient-to-r from-[#E67BBD] via-[#FE5652] to-[#F9AE45] max-w-96">
-                    Designing Cohabitation: A Study on <span class="text-transparent">Collective Well-being</span>
-                  </h3>
-                  <p class="opacity-70">
-                    Understanding how to overcome value and behavior differences to create inclusive and supportive shared spaces
-                  </p>
-                </div>
-                <div class="flex items-start">
-                  <button class="btn none">
-                    Coming soon ...
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </app-hero-cohabitation>
-      </div>
-      -->
-
-    </div>
-  </section>
-
-  <!-- Recommendations Section -->
-  <section id="recommendations" class="portfolio-section">
-    <div class="portfolio-section-header mb-8">
-      <h3 class="heading-1">Recommendations</h3>
-    </div>
-    <div class="recommendations-grid">
-
-      <!-- 1. Arthur Carreton -->
-      <div class="reco-card">
-        <div class="reco-header">
-          <div class="reco-avatar" style="background: linear-gradient(135deg, #6C63FF, #A78BFA);">AC</div>
-          <div class="reco-meta">
-            <div class="reco-name">Arthur Carreton</div>
-            <p class="reco-title">Lead Designer &amp; Design System Manager · Design Engineer · Design Ops</p>
-            <p class="reco-relation">Colleague &amp; co-mentor · Dassault Systèmes</p>
-          </div>
-        </div>
-        <blockquote class="reco-quote">
-          <p>It is with genuine pleasure that I write this recommendation for Sélèna, whom I had the privilege of
-            working with as a colleague and co-mentor during her internship. The subject she was entrusted with was far
-            from trivial: bringing artificial intelligence into our component design system, while at the same time
-            venturing into AI at the very core of our products. Two demanding fronts, tackled simultaneously, with a
-            poise that already commanded respect.</p>
-          <p>Sélèna is a designer in the fullest sense of the word. Deeply user-centered, she doesn't simply sketch out
-            a problem: she thinks it through, structures it, and follows it to its technical resolution. She is as
-            comfortable with design methods as with development, a rare combination that makes her a genuine
-            designer-engineer, and it is precisely what allows her to take on something as complex as artificial
-            intelligence with confidence.</p>
-          <p>What struck me most was the speed of her thinking. Within days she had grasped the nuances of the subject,
-            asked the right questions, and sketched out solid directions. There was no ramp-up period: she was effective
-            from the start and stayed that way.</p>
-          <p>Beyond her skills, she was someone I truly enjoyed having on the team: curious, generous with her
-            knowledge, and already carrying a real professional maturity. I recommend her wholeheartedly, and I
-            sincerely hope to have the chance to work with her again.</p>
-        </blockquote>
-      </div>
-
-      <!-- 2. Damien Marill -->
-      <div class="reco-card">
-        <div class="reco-header">
-          <div class="reco-avatar" style="background: linear-gradient(135deg, #F59E0B, #F97316);">DM</div>
-          <div class="reco-meta">
-            <div class="reco-name">Damien Marill</div>
-            <p class="reco-title">Web &amp; AI Developer · University Lecturer · Montpellier</p>
-            <p class="reco-relation">Professor · Kalya</p>
-          </div>
-        </div>
-        <blockquote class="reco-quote">
-          <p>I had the chance to work with Sélèna during her apprenticeship at Kalya, and her profile made an immediate
-            impression on me. She combines creativity and technical skill in a way that is quite rare. She produces
-            attractive mockups without ever sacrificing user experience or accessibility. What truly sets her apart is
-            her developer mindset — her Figma work is consistently clean, easy to integrate, and built with web browsers
-            in mind.</p>
-        </blockquote>
-      </div>
-
-
-    </div>
   </section>
 
 </div>
+
+<dialog #noteDialog (click)="onDialogClick($event)" aria-labelledby="note-dialog-title"
+  class="m-auto p-6 rounded-card bg-surface text-text-primary w-[calc(100%-2rem)] max-w-[420px] backdrop:bg-[#00000066]">
+  @if (activeNote(); as n) {
+  <div class="flex flex-col gap-3">
+    <img [src]="'../../../assets/home/' + n.trombone + '.svg'" alt="" aria-hidden="true"
+      class="h-16 w-auto self-start" />
+    <h3 id="note-dialog-title" class="text-18 font-bold text-text-primary">{{ i18n.ui().home.someNotes }}</h3>
+    <div class="note-slip">
+      <p>{{ n.note }}</p>
+    </div>
+    <form method="dialog" class="flex justify-end pt-2">
+      <button class="btn btn-primary">{{ i18n.lang() === 'fr' ? 'Fermer' : 'Close' }}</button>
+    </form>
+  </div>
+  }
+</dialog>
+
+<ng-template #externalIcon>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </svg>
+  <span class="sr-only">{{ i18n.lang() === 'fr' ? '(nouvel onglet)' : '(opens in a new tab)' }}</span>
+</ng-template>

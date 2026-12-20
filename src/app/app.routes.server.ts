@@ -1,4 +1,5 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { PROJETS } from './data/projets';
 
 export const serverRoutes: ServerRoute[] = [
   {
@@ -7,26 +8,21 @@ export const serverRoutes: ServerRoute[] = [
   },
   {
     path: 'home',
-    renderMode: RenderMode.Client, // Redirect, pas besoin de prerender
+    renderMode: RenderMode.Client,
   },
   {
-    path: 'get-to-know-me',
+    path: 'projects/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      return PROJETS.map((project) => ({ slug: project.slug }));
+    },
+  },
+  {
+    path: 'about',
     renderMode: RenderMode.Prerender,
   },
   {
-    path: 'lightcrowd',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'pluka',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'anthropophonie',
-    renderMode: RenderMode.Prerender,
-  },
-  {
-    path: 'delmia-ai',
-    renderMode: RenderMode.Prerender,
+    path: '**',
+    renderMode: RenderMode.Client,
   },
 ];

@@ -1,106 +1,26 @@
-<!-- Wrapper avec thème dynamique basé sur la route active -->
-<div class="relative min-h-screen flex flex-col justify-between">
+<div class="min-h-screen flex flex-col text-text-primary">
 
-  <div class="grow">
-    <!-- Header desktop (sm+) -->
-    <header
-      class="hidden sm:flex sticky top-0 bg-base-100 flex-row items-center justify-between px-8 md:px-12 lg:px-16 py-4 md:py-6 z-50"
-      [class.scrolled]="scrolled">
-      <a routerLink="/" class="logo">
-        <img src="/assets/logo.png" alt="Sélèna" class="h-12">
-      </a>
-      <nav class="flex flex-row gap-6 md:gap-10 items-center">
-        <a routerLink="/" class="nav-link">Works</a>
-        <a routerLink="/get-to-know-me" class="nav-link">Get to know me</a>
-        <a href="/CV_Selena-2026.pdf" target="_blank" class="nav-link">my resume</a>
-      </nav>
-    </header>
+  <!-- Clavier : passe la navigation -->
+  <a href="#main-content" (click)="focusMain($event)"
+    class="btn btn-primary sr-only focus:not-sr-only focus:fixed! focus:top-4 focus:left-4 focus:z-50 focus:px-6!">{{ i18n.ui().common.skipToContent }}</a>
 
-    <!-- Mobile top bar (fixed) -->
-    <div class="mobile-topbar sm:hidden">
-      <a routerLink="/" class="mobile-logo">
-        <img src="/assets/logo.png" alt="Sélèna" class="h-10">
-      </a>
-      <button class="mobile-burger" [class.open]="menuOpen" (click)="menuOpen = !menuOpen" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
+  <app-navbar />
 
-    <!-- Mobile drawer overlay -->
-    <div class="mobile-drawer sm:hidden" [class.active]="menuOpen" (click)="menuOpen = false">
-      <nav class="mobile-drawer-nav" (click)="$event.stopPropagation()">
-        <a routerLink="/" class="nav-link" (click)="menuOpen = false">Works</a>
-        <a routerLink="/get-to-know-me" class="nav-link" (click)="menuOpen = false">Get to know me</a>
-        <a href="/CV_Selena-2026.pdf" target="_blank" class="nav-link" (click)="menuOpen = false">my resume</a>
-      </nav>
-    </div>
+  <main id="main-content" class="flex-1" tabindex="-1">
+    <router-outlet />
+  </main>
 
-    <!-- Section Example -->
-    <article [attr.data-theme]="themeService.currentTheme()">
-      <router-outlet />
-    </article>
-  </div>
+  <app-footer />
 
-  <!-- Footer classique et propre -->
-  <footer class="border-t border-base-300 bg-base-100 mt-20">
-    <div class="px-6 sm:px-10 md:px-16 lg:px-24 py-12 md:py-16 max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-
-        <!-- Left: Branding & Role -->
-        <div class="md:col-span-6 flex flex-col gap-4">
-          <a routerLink="/" class="inline-block">
-            <img src="/assets/logo.png" alt="Sélèna" class="h-10">
-          </a>
-          <p class="key-data max-w-sm">
-            Designer, researcher & developer at the intersection of human experience and technology.
-          </p>
-        </div>
-
-        <!-- Middle: Navigation -->
-        <div class="md:col-span-3 flex flex-col gap-3">
-          <p class="font-bold text-xs uppercase tracking-wider text-base-content/50">Navigation</p>
-          <div class="flex flex-col gap-2">
-            <a routerLink="/" class="text-sm text-base-content/70 hover:text-primary transition-colors">Works</a>
-            <a routerLink="/get-to-know-me"
-              class="text-sm text-base-content/70 hover:text-primary transition-colors">Get to know me</a>
-            <a href="/CV_Selena-2026.pdf" target="_blank"
-              class="text-sm text-base-content/70 hover:text-primary transition-colors">My resume (PDF)</a>
-          </div>
-        </div>
-
-        <!-- Right: Contact & Socials -->
-        <div class="md:col-span-3 flex flex-col gap-3">
-          <p class="font-bold text-xs uppercase tracking-wider text-base-content/50">Connect</p>
-          <div class="flex flex-col gap-2">
-            <a href="mailto:selena.boullee@gmail.com"
-              class="text-sm text-base-content/70 hover:text-primary transition-colors break-all">
-              selena.boullee&#64;gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/s%C3%A9l%C3%A8na-boull%C3%A9e-8437bb237/" target="_blank"
-              rel="noopener noreferrer" class="text-sm text-base-content/70 hover:text-primary transition-colors">
-              LinkedIn ↗
-            </a>
-            <a href="https://github.com/Selena48" target="_blank" rel="noopener noreferrer"
-              class="text-sm text-base-content/70 hover:text-primary transition-colors">
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Bottom Bar -->
-      <div
-        class="mt-12 pt-6 border-t border-base-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-base-content/50">
-        <p>© {{ currentYear }} Sélèna Boullée. All rights reserved.</p>
-        <button (click)="scrollToTop()"
-          class="hover:text-base-content transition-colors cursor-pointer flex items-center gap-1">
-          Back to top ↑
-        </button>
-      </div>
-    </div>
-  </footer>
+  @if (showScrollTop) {
+  <button type="button" (click)="scrollToTop()" [attr.aria-label]="i18n.ui().common.backToTop" class="fixed bottom-6 right-6 z-50
+             flex h-12 w-12 items-center justify-center
+             rounded-full btn btn-secondary shadow-lg">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+  }
 
 </div>

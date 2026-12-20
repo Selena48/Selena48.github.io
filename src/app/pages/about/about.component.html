@@ -1,0 +1,140 @@
+<!-- 1. Hero -->
+<div class="hero-grid-bg py-8 sm:py-12 draw-in">
+  <section aria-labelledby="about-title" class="site-container site-grid items-center">
+    <div class="col-span-12 lg:col-span-7 flex flex-col gap-6">
+      <h1>
+        Hi, I’m <span class="figma-selection my-1">Sélèna</span>.<br />
+        Product Designer, <span class="pen-wave pen-long">UX Detective</span> &amp; Front-End Builder.
+      </h1>
+      <p class="text-text-secondary max-w-xl">
+        I live at the crossroads of human behavior, scalable systems, and clean code. With a Master’s in UX Design (UTC)
+        and a background in web development (BUT MMI), I turn messy problems into clear, buildable interfaces: whether
+        that means auditing a flow, structuring a Design System, or jumping into the code myself.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a [href]="linkedin" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        <a [href]="'mailto:' + email" class="btn btn-secondary">{{ email }}</a>
+      </div>
+    </div>
+    <div class="col-span-12 lg:col-span-5 flex justify-center lg:justify-end">
+      <!-- Photo accrochée au trombone, qui se redresse au survol -->
+      <figure
+        class="relative w-full max-w-[340px] mt-12 bg-surface rounded-sm shadow-card p-4 flex flex-col gap-2 rotate-3 hover:rotate-0 transition-[rotate] duration-300">
+        <img src="assets/home/trombone-red.svg" alt="" aria-hidden="true"
+          class="absolute bottom-full left-8 -mb-3 h-16 w-auto" />
+        <img src="assets/sel-photo.jpeg" alt="Sélèna smiling in a sunlit room full of plants" width="1030" height="1030"
+          class="w-full h-auto rounded-sm" />
+        <figcaption class="text-center">Hi, that’s me!</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<div class="flex flex-col gap-24 py-24 bg-surface">
+
+  <!-- 2. Philosophie -->
+  <section aria-labelledby="about-philosophy" class="site-container">
+    <article class="reco pattern-red rounded-card p-6 sm:p-8 reveal">
+      <div class="bg-surface rounded-sm p-6 sm:p-8 flex flex-col gap-4">
+        <h2 id="about-philosophy" class="text-14 font-semibold text-text-accent uppercase tracking-wider pb-0">My UX
+          philosophy</h2>
+        <blockquote class="text-28 sm:text-35 font-semibold ">
+          “Why create something beautiful if users are lost or <span class="pen-wave pen-long">frustrated</span>?”
+        </blockquote>
+        <p class="text-text-secondary">
+          Pretty screens don’t fix broken flows. I care more about clarity than trends, because the best experiences are
+          the ones where people get things done without even noticing the interface.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. Méthodologie -->
+  <section aria-labelledby="about-method" class="site-container flex flex-col">
+    <h2 id="about-method">My methodology <span class="text-12 text-text-secondary">(no rigid playbook)</span></h2>
+    <p class="text-text-secondary pb-4">
+      Honestly? A textbook design process is a bit idealistic. Every project comes with its own constraints, timeline,
+      and surprises, so I pick the tools and methods that actually fit the context, not the other way around. That
+      said, three things stay at the core of how I work:
+    </p>
+    <ol class="site-grid list-none p-0 m-0">
+      @for (m of methods; track m.title; let i = $index) {
+      <li
+        class="card bg-background border-0 col-span-12 md:col-span-4 flex flex-col gap-3 reveal hover:-rotate-1 transition-[rotate] duration-300">
+        <span class="pen-ring self-start text-14 font-bold text-accent-red-shade">0{{ i + 1 }}</span>
+        <h3>{{ m.title }}</h3>
+        <p class="text-text-secondary">{{ m.text }}</p>
+      </li>
+      }
+    </ol>
+  </section>
+
+  <!-- 4. Currently learning -->
+  <section aria-labelledby="about-learning" class="bg-surface py-6">
+    <div class="site-container flex flex-col">
+      <h2 id="about-learning">Currently learning &amp; digging into</h2>
+      <p class="pb-4">I’m always learning. Right now, my brain is mostly split between:</p>
+      <ul class="site-grid list-none p-0 m-0">
+        @for (l of learning; track l.title) {
+        <li class="col-span-12 sm:col-span-6 flex flex-col gap-2 reveal">
+          <span
+            class="self-start bg-blue-100 dark:bg-surface-accent text-blue-700 dark:text-text-accent px-3 py-1 rounded-full text-14 font-semibold">{{
+            l.title
+            }}</span>
+          <p class="text-text-secondary">{{ l.text }}</p>
+        </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Mini-jeu -->
+  <section aria-labelledby="about-game" class="site-container">
+    <div class="card bg-surface-accent border-0 sm:p-8 site-grid items-center reveal">
+      <div class="col-span-12 lg:col-span-5 flex flex-col gap-3">
+        <p class="text-14 font-semibold uppercase tracking-wider text-text-accent">Play a small game I made</p>
+        <h2 id="about-game" class="pb-0">Unpack the Memory Box</h2>
+        <p class="text-text-secondary">
+          I love creating things, both digital and physical. This is a small interactive game about why we hold onto
+          certain objects, even when we don’t need them anymore. It explores emotional attachment, cognitive bias (the
+          endowment effect and loss aversion), and the little stories that keep us from letting go.
+        </p>
+        <a [href]="gameUrl" target="_blank" rel="noopener" class="btn btn-primary self-start">Sort through the memories
+          →</a>
+      </div>
+
+      <!-- Avant-goût du jeu : un clic pour se séparer d'un souvenir, un autre pour le reprendre -->
+      <div class="col-span-12 lg:col-span-7 flex flex-col gap-4">
+        <ul class="flex flex-wrap items-end justify-center gap-4 list-none p-0 m-0">
+          @for (m of memories; track m.file) {
+          <li>
+            <button type="button" class="memory" [class]="m.tilt" [attr.aria-label]="'Let go of the ' + m.name"
+              [attr.aria-pressed]="gone().has(m.file)" (click)="toggle(m.file)">
+              <img [src]="'assets/about/' + m.file + '.svg'" alt="" class="h-24 w-auto" />
+            </button>
+          </li>
+          }
+        </ul>
+        <p class="text-center" aria-live="polite">{{ verdict() }}</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- 7. Use case en 4 cases -->
+<div class="bg-background pt-24">
+  <section aria-labelledby="about-story" class="site-container flex flex-col gap-8">
+    <h2 id="about-story">A totally unbiased use case</h2>
+    <ol class="site-grid list-none p-0 m-0">
+      @for (s of story; track s.title; let i = $index) {
+      <li class="col-span-12 sm:col-span-6 lg:col-span-3 reveal">
+        <div class="card h-full flex flex-col gap-3 hover:rotate-0 transition-[rotate] duration-300" [class]="s.tilt">
+          <span class="font-quote text-44 leading-none text-text-accent" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ s.title }}</h3>
+          <p class="text-text-secondary"><app-highlight [text]="s.text" /></p>
+        </div>
+      </li>
+      }
+    </ol>
+  </section>
+</div>

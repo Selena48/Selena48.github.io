@@ -2,23 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Sélèna Boullée - UX/UI Designer</title>
+  <title>Sélèna Boullée · Product Design</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="UX/UI Designer specializing in experience design, cognitive science, and human-centered digital experiences.">
-  <meta name="theme-color" content="#1D0E41">
+  <!-- Thème : choix enregistré, sinon réglage du système. Appliqué avant l'affichage pour éviter un flash. -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <meta name="description" content="Analytical Product Designer, grounded in code & systems. Bridging UX audits, Design Systems, and Agentic AI workflows. Seeking a CDI or CDD role in Paris, Barcelona, or Taiwan.">
+
+  <!-- Typography: Inter (UI & body) + Caveat (handwritten notebook notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inconsolata&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-  <!-- Apple Touch Icon -->
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-  <!-- Android/Chrome Icons -->
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512x512.png">
-
-  <!-- PWA Manifest -->
   <link rel="manifest" href="manifest.json">
 </head>
 <body>

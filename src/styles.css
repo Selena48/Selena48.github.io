@@ -1,861 +1,891 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Gloria+Hallelujah&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
 
-/* Échelle typographique — ratio 1.25x (Major Third)
-   Base: 16px
-   12 → 14 → 16 → 18 → 20 → 24 → 28 → 36 → 48 → 60 */
-@theme {
-  --text-2xs: 0.625rem;
-  /* 10px - Micro badges */
-  --text-xs: 0.75rem;
-  /* 12px - Labels, annotations mobile */
-  --text-sm: 0.875rem;
-  /* 14px - Annotations desktop, body mobile */
-  --text-base: 1rem;
-  /* 16px - Body desktop */
-  --text-lg: 1.125rem;
-  /* 18px */
-  --text-xl: 1.25rem;
-  /* 20px - H5 */
-  --text-2xl: 1.5rem;
-  /* 24px - H4 */
-  --text-3xl: 1.75rem;
-  /* 28px - H3 */
-  --text-4xl: 2.25rem;
-  /* 36px - H2 */
-  --text-5xl: 3rem;
-  /* 48px - H1 */
-  --text-6xl: 3.75rem;
-  /* 60px - Display */
+/* Thème sombre : classe `dark` sur <html> (voir ColorSchemeService) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   UI KIT · Portfolio Sélèna Boullée
+   1. Tokens       2. Base et titres   3. Mise en page
+   4. Composants   5. Décors           6. Accessibilité
+   ========================================================================== */
+
+/* 1. TOKENS (issus des variables Figma) ----------------------------------- */
+@theme static {
+  --color-*: initial;
+
+  /* Primitives (collection Figma "Primitives") */
+  --color-blue-50: #eef3f4;
+  --color-blue-100: #dde7e9;
+  --color-blue-200: #bbced3;
+  --color-blue-300: #99b6bd;
+  --color-blue-400: #789ea8;
+  --color-blue-500: #568692;
+  --color-blue-600: #346d7c;
+  --color-blue-700: #125566;
+  --color-blue-800: #0d424f;
+  --color-blue-900: #092e38;
+
+  --color-neutral-50: #f6f6f6;
+  --color-neutral-100: #eef0ef;
+  --color-neutral-200: #d9dddb;
+  --color-neutral-300: #c4cac7;
+  --color-neutral-400: #9ea6a2;
+  --color-neutral-500: #78827e;
+  --color-neutral-600: #5f6a66;
+  --color-neutral-700: #46524d;
+  --color-neutral-800: #2f3a35;
+  --color-neutral-900: #17211e;
+
+  --color-red-50: #ffe8eb;
+  --color-red-100: #ffd1d6;
+  --color-red-200: #ffa3ae;
+  --color-red-300: #ff7585;
+  --color-red-400: #f3586a;
+  --color-red-500: #e73c4e;
+  --color-red-600: #db1f33;
+  --color-red-700: #b11929;
+  --color-red-800: #88121f;
+  --color-red-900: #5e0c15;
+
+  --color-yellow-50: #f9f8e8;
+  --color-yellow-100: #f3f1d2;
+  --color-yellow-200: #e7e4a5;
+  --color-yellow-300: #dad678;
+  --color-yellow-400: #cec94b;
+  --color-yellow-500: #c2bb1e;
+  --color-yellow-600: #9a9300;
+  --color-yellow-700: #716c00;
+  --color-yellow-800: #565200;
+  --color-yellow-900: #3a3800;
+
+  --color-green-50: #e3f8f1;
+  --color-green-100: #c8f0e2;
+  --color-green-200: #90e1c6;
+  --color-green-300: #73caac;
+  --color-green-400: #56b293;
+  --color-green-500: #389a7a;
+  --color-green-600: #1b8360;
+  --color-green-700: #156b4e;
+  --color-green-800: #10533d;
+  --color-green-900: #0a3c2c;
+
+  /* Sémantiques (collection Figma "Portfolio · colors")
+     light-dark(clair, sombre) : la valeur suit le `color-scheme` de l'élément.
+     Valeurs sombres : maquette Figma « Home · Desktop — Dark ».
+     action-default = fond des boutons ; text-accent = textes et liens d'accent. */
+  --color-background: light-dark(var(--color-neutral-50), #101b21);
+  --color-surface: light-dark(#fdfdfd, #192b33);
+  --color-surface-disabled: light-dark(#e5eae7, #244957);
+  --color-surface-accent: light-dark(#dceeeb, #163743);
+  --color-text-primary: light-dark(var(--color-neutral-900), #f0f5f4);
+  --color-text-secondary: light-dark(var(--color-neutral-700), #bacccd);
+  --color-text-accent: light-dark(var(--color-blue-700), #92ded0);
+  --color-text-on-action: light-dark(#fdfdfd, #f0f8f7);
+  --color-text-error: light-dark(var(--color-red-600), var(--color-red-300));
+  --color-text-success: light-dark(var(--color-green-500), var(--color-green-300));
+  --color-border-subtle: light-dark(var(--color-neutral-200), #38515a);
+  --color-border-control: light-dark(var(--color-blue-700), var(--color-blue-500));
+  --color-border-accent: light-dark(var(--color-blue-600), var(--color-blue-400));
+  --color-action-default: light-dark(var(--color-blue-700), #205667);
+  --color-action-hover: light-dark(var(--color-blue-900), #2c6879);
+  --color-accent-green-bg: var(--color-green-200);
+  --color-accent-green-shade: var(--color-green-500);
+  --color-accent-green-content: var(--color-neutral-900);
+  --color-accent-red-bg: var(--color-red-300);
+  --color-accent-red-shade: light-dark(var(--color-red-600), var(--color-red-300));
+  --color-accent-red-content: var(--color-neutral-900);
+  --color-accent-yellow-bg: var(--color-yellow-500);
+  --color-accent-yellow-shade: var(--color-yellow-600);
+  --color-accent-yellow-content: var(--color-neutral-900);
+
+  --font-sans: "Inter", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: "Ligconsolata", "Inconsolata", ui-monospace, monospace;
+  --font-quote: "Rokkitt", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+
+  --text-*: initial;
+  --text-12: 0.75rem;
+  --text-12--line-height: 1rem;
+  --text-14: 0.875rem;
+  --text-14--line-height: 1.5rem;
+  --text-17: 1.0625rem;
+  --text-17--line-height: 1.5rem;
+  --text-18: 1.125rem;
+  --text-18--line-height: 1.75rem;
+  --text-20: 1.25rem;
+  --text-20--line-height: 1.75rem;
+  --text-22: 1.375rem;
+  --text-22--line-height: 1.75rem;
+  --text-24: 1.5rem;
+  --text-24--line-height: 2rem;
+  --text-28: 1.75rem;
+  --text-28--line-height: 2.25rem;
+  --text-29: 1.8125rem;
+  --text-29--line-height: 2.25rem;
+  --text-35: 2.1875rem;
+  --text-35--line-height: 2.75rem;
+  --text-44: 2.5rem;
+  --text-44--line-height: 3rem;
+
+  /* Échelle 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-24: 6rem;
+  --spacing-touch: 2.75rem;
+
+  --container-site: 74rem;
+  /* 1184 px */
+
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 24px;
+  --radius-section: 64px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-100: 0 1px 4px #0c0c0d0d;
+  /* Figma : Drop Shadow/100 */
+  --shadow-card: var(--shadow-100);
 }
 
-/* Configuration DaisyUI */
-@plugin "daisyui" {
-  /* Thèmes disponibles avec leurs flags */
-  themes: portfolio --default, lightcrowd, pluka, anthropophonie, cohabitation;
-
-  /* Désactiver TOUS les composants DaisyUI */
-  /* On garde uniquement le système de thèmes avec les variables CSS */
-  exclude: accordion, artboard, avatar, badge, bottom-navigation, breadcrumbs,
-    button, card, carousel, chat, checkbox, collapse, countdown, diff,
-    drawer, dropdown, file-input, footer, hero, indicator, input, join, kbd, loading, mask, menu, modal, navbar, pagination, progress, radial-progress,
-    radio, range, rating, select, skeleton, stack, stat, steps, swap, tab, table,
-    textarea, theme-controller, timeline, toast, toggle, tooltip;
-
-  /* Afficher les logs lors de la compilation */
-  logs: true;
-}
-
-/* ========================================
-   Thèmes Custom
-   ======================================== */
-
-/* ========================================
-   Thème Portfolio - Pages Home & Get To Know Me
-   ======================================== */
-@plugin "daisyui/theme" {
-  name: "portfolio";
-  color-scheme: light;
-  default: true;
-
-  /* Couleur principale - Turquoise/Teal du design */
-  --color-primary: #3FBCA1;
-  --color-primary-content: #ffffff;
-
-  /* Couleurs de base - Backgrounds blancs */
-  --color-base-100: #ffffff;
-  /* Background principal */
-  --color-base-200: #fafbfc;
-  /* Background subtle */
-  --color-base-300: #f0f0f0;
-  /* Background plus sombre */
-  --color-base-content: #242424;
-  /* Texte principal */
-
-  /* Couleurs sémantiques */
-  --color-secondary: rgba(182, 191, 74, 1);
-  /* Bleu accent */
-  --color-secondary-content: #ffffff;
-
-  --color-accent: rgba(255, 67, 21, 1);
-  /* Rouge accent */
-  --color-accent-content: rgb(226, 186, 221);
-
-  --color-neutral: #000000;
-  --color-neutral-content: #ffffff;
-
-  /* Couleurs utilitaires - garder les valeurs par défaut DaisyUI */
-  --color-info: oklch(70% 0.2 220);
-  --color-success: oklch(65% 0.25 140);
-  --color-warning: oklch(80% 0.25 80);
-  --color-error: oklch(65% 0.3 30);
-
-  /* Border radius - arrondi des éléments */
-  --radius-box: 1rem;
-  /* 16px pour cards */
-  --radius-field: 0.5rem;
-  /* 8px pour inputs */
-  --radius-selector: 0.5rem;
-  /* 8px pour checkboxes */
-
-  /* Tailles de base */
-  --size-field: 0.25rem;
-  --size-selector: 0.25rem;
-
-  /* Bordure fine et subtle */
-  --border: 1px;
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* ========================================
-   Thème LightCrowd - Design doux et moderne
-   ======================================== */
-@plugin "daisyui/theme" {
-  name: "lightcrowd";
-  color-scheme: light;
-
-  /* Couleur principale - Rose/Magenta doux du design */
-  --color-primary: #A855F7;
-  /* Rose principal */
-  --color-primary-content: #D8B4FE;
-
-  /* Couleur secondaire - Violet doux */
-  --color-secondary: #FF6B9D;
-  /* Violet/Lavande */
-  --color-secondary-content: #F87171;
-
-  /* Couleur accent - Vert (variable Figma) */
-  --color-accent: #7E6ABA;
-  /* Vert turquoise */
-  --color-accent-content: #7E6ABA;
-
-  --color-info: rgba(168, 85, 247, 0.2);
-  /* Rose principal */
-  --color-info-content: #D8B4FE;
-
-  --color-error: rgba(239, 68, 68, 0.2);
-  --color-error-content: #F87171;
-
-  /* Couleurs de base - Backgrounds très clairs */
-  --color-base-100: #FDFEFF;
-  /* Background principal - blanc cassé */
-  --color-base-200: #F9F6FF;
-  /* Background subtle - teinte lavande très légère */
-  --color-base-300: #4B3883;
-  /* Background plus prononcé - lavande pâle */
-  --color-base-content: #000000;
-  /* Texte principal - noir doux */
-
-  /* Couleur neutre - utiliser le violet foncé */
-  --color-neutral: #4A1B6F;
-  /* Violet foncé */
-  --color-neutral-content: #7E6ABA;
-}
-
-/* ========================================
-   Thème Pluka - Health Tech & Wellness
-   ======================================== */
-@plugin "daisyui/theme" {
-  name: "pluka";
-  color-scheme: dark;
-
-  /* Couleur principale - Turquoise/Teal du design Pluka */
-  --color-primary: #79c9bc;
-  --color-primary-content: #ffffff;
-
-  /* Couleurs de base - Background sombre teal */
-  --color-base-100: #fdfeff;
-  /* Background principal - teal foncé */
-  --color-base-200: rgb(242, 250, 249);
-  /* Background plus foncé */
-  --color-base-300: #2d5562;
-  /* Background plus clair */
-  --color-base-content: rgb(36, 36, 36);
-  /* Texte principal - blanc */
-
-  /* Couleurs sémantiques */
-  --color-secondary: #79c9bc;
-  /* Teal clair */
-  --color-secondary-content: #ffffff;
-
-  --color-accent: rgba(39, 116, 111, 1);
-  /* Teal accent */
-  --color-accent-content: #ffffff;
-
-  --color-info: rgba(94, 139, 153, 0.2);
-  --color-info-content: #79c9bc;
-
-  --color-neutral: #1a353f;
-  --color-neutral-content: #ffffff;
-
-  /* Border radius */
-  --radius-box: 1.527rem;
-  /* 24.456px comme dans le design */
-  --radius-field: 0.5rem;
-  --radius-selector: 0.5rem;
-}
-
-/* ========================================
-   Thème Anthropophonie - Sensory Design
-   ======================================== */
-@plugin "daisyui/theme" {
-  name: "anthropophonie";
-  color-scheme: light;
-
-  /* Couleur principale - Bleu aquatique du dégradé */
-  --color-primary: #fff;
-  --color-primary-content: rgba(183, 193, 84, 1);
-
-  /* Couleurs de base - Background avec dégradé aquatique */
-  --color-base-100: rgb(253, 254, 255);
-  /* Background principal - bleu aquatique */
-  --color-base-200: rgb(178, 194, 96);
-  /* Background vert aquatique */
-  --color-base-300: #4a7584;
-  /* Background plus foncé */
-  --color-base-content: rgb(36, 36, 36);
-  /* Texte principal - blanc */
-
-  /* Couleurs sémantiques */
-  --color-secondary: #7ba88f;
-  /* Vert aquatique */
-  --color-secondary-content: #ffffff;
-
-  --color-accent: #054166;
-  /* Vert accent */
-  --color-accent-content: #ffffff;
-
-  --color-info: rgba(255, 255, 255, 0.13);
-  --color-info-content: #ffffff;
-
-  --color-neutral: #4a7584;
-  --color-neutral-content: #ffffff;
-
-  /* Border radius */
-  --radius-box: 1.527rem;
-  /* 24.456px comme dans le design */
-  --radius-field: 0.5rem;
-  --radius-selector: 0.5rem;
-}
-
-/* ========================================
-   Thème Cohabitation - Collective Well-being
-   ======================================== */
-@plugin "daisyui/theme" {
-  name: "cohabitation";
-  color-scheme: dark;
-
-  /* Couleur principale - Corail/Rose du design */
-  --color-primary: #ff3f49;
-  --color-primary-content: #ffffff;
-
-  /* Couleurs de base - Background sombre avec pattern */
-  --color-base-100: #ffffff;
-  /* Background principal - noir profond */
-  --color-base-200: #ffffff;
-  /* Background subtle */
-  --color-base-300: #1a1a1a;
-  /* Background plus clair */
-  --color-base-content: #ffffff;
-  /* Texte principal - blanc */
-
-  /* Couleurs sémantiques */
-  --color-secondary: #ff6b7a;
-  /* Rose/corail clair */
-  --color-secondary-content: #ffffff;
-
-  --color-accent: #ff8f97;
-  /* Rose accent plus doux */
-  --color-accent-content: #ffffff;
-
-  --color-info: rgba(255, 63, 73, 0.23);
-  --color-info-content: #ff3f49;
-
-  --color-neutral: #151515;
-  --color-neutral-content: #ffffff;
-
-  /* Border radius */
-  --radius-box: 1.527rem;
-  /* 24.456px comme dans le design */
-  --radius-field: 0.5rem;
-  --radius-selector: 0.5rem;
-}
-
-/* ========================================
-   Composants CSS de base - Portfolio
-   Inspiré de la maquette Figma
-   ======================================== */
-
-html {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  /* Inter Regular par défaut */
-}
-
-/* Police pour tous les titres */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "DM Sans", "Inter", sans-serif;
-  font-weight: 700;
-}
-
-.gloria-hallelujah {
-  font-family: "Gloria Hallelujah", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-
-
-/* ─────────────────────────────────────
-   TYPOGRAPHIE - Header Logo
-   ───────────────────────────────────── */
-
-/* Logo dans le header (ex: "NAMEDLY") */
-.logo {
-  @apply font-black text-5xl leading-[1.1] tracking-[-0.105rem] text-base-content;
-}
-
-/* ─────────────────────────────────────
-   TYPOGRAPHIE (dans @layer base pour que les utilitaires Tailwind text-* restent prioritaires)
-   ───────────────────────────────────── */
-
+/* 2. BASE ET TITRES -------------------------------------------------------- */
 @layer base {
-
-  /* H1 — 48px */
-  .heading-1 {
-    font-family: "DM Sans", "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 3rem;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* H2 — 36px */
-  .heading-2 {
-    font-family: "DM Sans", "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 2.25rem;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-14);
+    line-height: var(--text-14--line-height);
+    color: var(--color-text-primary);
+    background: var(--color-background);
+    overflow-x: clip;
   }
 
-  /* H3 — 28px */
-  .heading-3 {
-    font-family: "DM Sans", "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 1.75rem;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+  /* Marqueur : fait ressortir l'essentiel sans changer le texte */
+  mark {
+    color: inherit;
+    background: light-dark(var(--color-yellow-200), var(--color-yellow-800));
+    border-radius: var(--spacing-1);
+    padding-inline: var(--spacing-1);
+    box-decoration-break: clone;
   }
 
-  /* H4 — 24px */
-  .heading-4 {
-    font-family: "DM Sans", "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+  /* Titres (mobile d'abord) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
   }
 
-  /* H5 — 20px */
-  .heading-5 {
-    font-family: "DM Sans", "Inter", sans-serif;
-    font-weight: 700;
-    font-size: 1.25rem;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+  h1 {
+    font-size: var(--text-29);
+    line-height: var(--text-29--line-height);
   }
 
-  /* Corps de texte & Paragraphes
-     Desktop: 16px (1rem), Inter Regular 400
-     Mobile (<640px): 14px (0.875rem), Inter Regular 400 */
-  p,
-  .body,
-  .body-large,
-  .body-muted {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-weight: 400;
-    font-size: 1rem;
-    line-height: 1.6;
-    letter-spacing: -0.005em;
+  h2 {
+    font-size: var(--text-24);
+    line-height: var(--text-24--line-height);
+    padding-bottom: var(--spacing-8);
   }
 
-  @media (max-width: 639px) {
+  h3 {
+    font-size: var(--text-20);
+    line-height: var(--text-20--line-height);
+  }
 
-    p,
-    .body,
-    .body-large,
-    .body-muted {
-      font-size: 0.875rem;
+  h4 {
+    font-size: var(--text-17);
+    line-height: var(--text-17--line-height);
+  }
+
+  @media (width >=40rem) {
+    h1 {
+      font-size: var(--text-35);
+      line-height: var(--text-35--line-height);
     }
-  }
 
-  .body {
-    @apply text-base-content;
-  }
-
-  .body-large {
-    @apply text-base-content;
-  }
-
-  .body-muted {
-    @apply opacity-55;
-  }
-
-  /* Annotations & Légendes
-     Desktop: 14px (0.875rem)
-     Mobile (<640px): 12px (0.75rem) */
-  .annotation,
-  .caption,
-  .caption-text,
-  small,
-  figcaption {
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-
-  @media (max-width: 639px) {
-
-    .annotation,
-    .caption,
-    .caption-text,
-    small,
-    figcaption {
-      font-size: 0.75rem;
+    h2 {
+      font-size: var(--text-29);
+      line-height: var(--text-29--line-height);
     }
-  }
 
-  /* Caption manuscrite */
-  .caption {
-    font-family: "Gloria Hallelujah", cursive;
-    font-weight: 400;
-    @apply text-accent;
-  }
-
-  /* Métadonnées de projet (Role, Timeline, Team, Tools...) */
-  .key-data {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-  }
-
-  @media (max-width: 639px) {
-    .key-data {
-      font-size: 0.75rem;
+    h3 {
+      font-size: var(--text-24);
+      line-height: var(--text-24--line-height);
     }
   }
 }
 
-/* Quote - Citations (couleur primary) */
-.quote {
-  @apply font-semibold text-2xl leading-[1.45] tracking-[-0.0075rem];
+/* 3. MISE EN PAGE ---------------------------------------------------------- */
+@layer components {
+  .site-container {
+    width: calc(100% - 2 * clamp(1.25rem, 8.9vw, 8rem));
+    max-width: var(--container-site);
+    margin-inline: auto;
+  }
+
+  .site-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--spacing-6);
+  }
+
+  /* Cibles des liens internes : laissent la place de la navbar quand on y défile */
+  #contact {
+    scroll-margin-top: var(--spacing-24);
+  }
+
+  /* Navbar + aperçu qui dépasse, ou navbar + sommaire qui suit la lecture */
+  #case-study,
+  #case-study h2 {
+    scroll-margin-top: calc(var(--spacing-24) + var(--spacing-12));
+  }
 }
 
-.muted {
-  @apply text-black/55;
-}
+/* 4. COMPOSANTS ------------------------------------------------------------ */
+@layer components {
 
-.hero .muted {
-  @apply text-white/55;
-}
+  /* Boutons */
+  .btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-text-accent);
+    --btn-border: transparent;
+    --btn-hover: light-dark(var(--color-blue-50), #244957);
+    --btn-active: light-dark(var(--color-blue-100), #163743);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    min-height: var(--spacing-touch);
+    padding: var(--spacing-2) var(--spacing-4);
+    border: 2px solid var(--btn-border);
+    border-radius: var(--radius-full);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+  }
 
-/* ─────────────────────────────────────
-   LIENS
-   ───────────────────────────────────── */
+  .btn:hover {
+    background: var(--btn-hover);
+  }
 
-/* Lien de navigation - header */
-.nav-link {
-  @apply font-medium text-base leading-[1.45] tracking-[-0.005rem] text-base-content capitalize cursor-pointer;
-  @apply transition-colors hover:text-primary;
-}
+  .btn:active {
+    background: var(--btn-active);
+    transform: translateY(1px);
+  }
 
-/* Lien souligné */
-.link-underlined {
-  @apply font-semibold text-xs leading-[1.5] tracking-[-0.00425rem] underline decoration-solid cursor-pointer;
-  @apply transition-colors hover:text-primary;
-}
+  .btn-primary {
+    --btn-bg: var(--color-action-default);
+    --btn-fg: var(--color-text-on-action);
+    --btn-hover: var(--color-action-hover);
+    --btn-active: var(--color-action-hover);
+  }
 
-/* ─────────────────────────────────────
-   CARTES & CONTAINERS
-   ───────────────────────────────────── */
+  .btn-secondary {
+    --btn-bg: var(--color-yellow-200);
+    --btn-fg: var(--color-yellow-900);
+    --btn-hover: var(--color-yellow-300);
+    --btn-active: var(--color-yellow-400);
+  }
 
-.portfolio-card-base {
-  @apply rounded-2xl p-[1.5rem];
-}
+  .btn-outline {
+    --btn-border: var(--btn-fg);
+  }
 
-/* Card - Carte standard avec bordure */
-.portfolio-card {
-  @apply bg-base-100 border border-base-content/10 rounded-2xl p-6;
-  @apply transition-shadow hover:shadow-lg;
-}
+  .btn-icon {
+    width: var(--spacing-12);
+    height: var(--spacing-12);
+    padding: 0;
+  }
 
-/* Card sans bordure - background subtle */
-.portfolio-card-subtle {
-  @apply bg-base-200 rounded-2xl p-6;
-}
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    background: var(--color-surface-disabled);
+    color: var(--color-text-secondary);
+    border-color: transparent;
+    cursor: not-allowed;
+    transform: none;
+  }
 
-/* Card colorée avec background accent */
-.portfolio-card-accent {
-  @apply rounded-2xl p-[1.5rem];
-  @apply bg-secondary/5;
-}
+  /* Cartes */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--spacing-6);
+  }
 
-/* Card colorée rouge */
-.portfolio-card-accent-red {
-  @apply rounded-2xl p-[1.5rem];
-  @apply bg-accent/5;
-}
+  /* Toute la carte est cliquable (card-stretched), sauf ce qui passe au-dessus (card-action) */
+  .card-stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
-/* Glassmorphism - Pour la section "Expertise" */
-.glass-card {
-  @apply backdrop-blur-[0.31rem] backdrop-filter bg-[rgb(240_226_255/0.05)] border-[0.1128rem] border-[rgb(255_255_255/0.4)] border-solid rounded-[1.4886rem] p-4;
-}
+  .card-action {
+    position: relative;
+    z-index: 2;
+  }
 
-/* ─────────────────────────────────────
-   SECTIONS & LAYOUT
-   ───────────────────────────────────── */
+  /* Étiquette et note */
+  .tag {
+    display: inline-block;
+    padding: var(--spacing-1) var(--spacing-4);
+    border-radius: var(--radius-full);
+    background: var(--color-background);
+    color: var(--color-text-accent);
+    font-size: var(--text-18);
+    line-height: var(--text-18--line-height);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
 
-/* Container principal */
-.portfolio-container {
-  @apply px-4 lg:px-[7.5rem] pb-[5rem];
-}
+  .note-slip {
+    background: var(--color-background);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-4);
+    font-family: var(--font-mono);
+  }
 
-.portefolio-header {
-  @apply px-4 sm:px-8 md:px-12 lg:px-16;
-}
+  /* Liens de la navbar : un dessin apparaît au survol */
+  .nav-link {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    min-height: var(--spacing-touch);
+    font-weight: 500;
+  }
 
-/* Section avec espacement */
-.portfolio-section {
-  @apply w-full flex flex-col gap-[1.5rem] pt-[3.75rem] md:pb-[5rem];
-}
-
-/* Header de section */
-.portfolio-section-header {
-  @apply w-full flex flex-col gap-[1rem];
-}
-
-.prose section {
-  @apply pb-14 md:px-12;
-}
-
-.hero,
-.hero .heading-1,
-.hero .heading-2,
-.hero .heading-3,
-.hero .heading-4,
-.hero .heading-5,
-.hero .body,
-.hero .body-large,
-.hero .body-muted,
-.hero .quote {
-  @apply text-white
-}
-
-.hero .p {
-  @apply p-8 md:p-12 lg:p-15;
-}
-
-.hero.rounded {
-  @apply rounded-3xl overflow-hidden;
-}
-
-/* ─────────────────────────────────────
-   BOUTONS & INTERACTIFS
-   ───────────────────────────────────── */
-
-/* Bouton avec icône sociale */
-.social-button {
-  @apply bg-base-100 flex items-center gap-[14px] px-[14px] py-[7px] rounded-lg;
-  @apply shadow-[0px_1px_3px_0px_rgb(0_0_0/10%)];
-  @apply transition-transform hover:scale-105;
-}
-
-/* ─────────────────────────────────────
-   UTILITAIRES SPÉCIFIQUES
-   ───────────────────────────────────── */
-
-/* Badge/Tag avec icône */
-.expertise-badge {
-  @apply flex flex-col items-center gap-[1.1277rem] text-center;
-}
-
-/* Texte dans expertise badge */
-.expertise-text {
-  @apply font-bold text-xl leading-normal text-white text-center;
-}
-
-/* Icon container */
-.icon-wrapper {
-  @apply overflow-hidden shrink-0;
-}
-
-article[data-theme="portfolio"] {
-  background-image: url("/assets/default-bg.png");
-  background-repeat: no-repeat;
-  background-size: 100%;
-}
-
-.alert {
-  @apply border-2 rounded-lg;
-}
-
-.alert-sm {
-  @apply py-0.5 px-2 rounded-full;
-}
-
-.btn {
-  @apply bg-base-200/20 flex items-center text-white px-6 py-3 font-medium rounded-full;
-}
-
-a.btn::after {
-  content: "";
-  background-image: url("/assets/arrow_forward_ios.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
-  margin-left: 0.5rem;
-}
-
-a.btn.out::after {
-  content: "";
-  background-image: url("/assets/open_in_new.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
-  margin-left: 0.5rem;
-}
-
-ul {
-  @apply list-disc list-inside;
-}
-
-/* ─────────────────────────────────────
-   CARTES PROJETS (HOMEPAGE MOSAÏQUE ÉGALISÉE)
-   ───────────────────────────────────── */
-.project-mosaic-grid {
-  grid-auto-rows: 1fr !important;
-}
-
-.project-card {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
-  min-height: 520px;
-  justify-content: space-between !important;
-}
-
-.project-card app-hero-lightcrowd,
-.project-card app-hero-pluka,
-.project-card app-hero-anthropophonie,
-.project-card .project-banner {
-  display: block !important;
-  width: 100% !important;
-  height: 340px !important;
-  min-height: 340px !important;
-  max-height: 340px !important;
-  border-radius: 1.5rem !important;
-  overflow: hidden !important;
-  flex-shrink: 0 !important;
-}
-
-.project-card app-hero-lightcrowd>div,
-.project-card app-hero-pluka>div,
-.project-card app-hero-anthropophonie>div,
-.project-card .hero,
-.project-card .hero-lightcrowd,
-.project-card .hero-pluka,
-.project-card .hero-anthropophonie {
-  height: 340px !important;
-  min-height: 340px !important;
-  max-height: 340px !important;
-  width: 100% !important;
-  border-radius: 1.5rem !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: center !important;
-}
-
-.project-card .project-card-info {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  margin-top: 1.25rem !important;
-  gap: 1.25rem !important;
-}
-
-.project-card .project-card-desc {
-  min-height: 4.5rem !important;
-  display: flex !important;
-  align-items: flex-start !important;
-}
-
-.project-card .project-card-meta {
-  min-height: 3.25rem !important;
-}
-
-.project-card .project-card-bottom {
-  margin-top: auto !important;
-}
-
-.animbox {
-  clip-path: polygon(-100% -100%, 200% -100%, 200% calc(100% + 0px), -100% calc(100% + 0px));
-}
-
-/* ─────────────────────────────────────
-   STICKER PROJET ACADÉMIQUE
-   ───────────────────────────────────── */
-.academic-badge {
-  position: absolute;
-  top: -1rem;
-  right: -1rem;
-  z-index: 20;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: "Inter", sans-serif;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.3;
-  color: #ffffff;
-  background-color: #1e1c28;
-  border: 2.5px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transform: rotate(12deg);
-  animation: badge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  padding: 0.5rem;
-}
-
-@keyframes badge-pop {
-  from {
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--doodle-color);
+    mask: var(--doodle) center / 100% 100% no-repeat;
     opacity: 0;
-    transform: scale(0.6) rotate(-5deg);
+    transform: scale(0.85);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .nav-link-projects {
+    --doodle: url('/assets/nav/projects.svg');
+    --doodle-color: var(--color-yellow-500);
+  }
+
+  .nav-link-projects::after {
+    inset-inline: -15px;
+    top: calc(50% - 22px);
+    height: 44px;
+  }
+
+  .nav-link-about {
+    --doodle: url('/assets/nav/about.svg');
+    --doodle-color: var(--color-green-500);
+  }
+
+  .nav-link-about::after {
+    inset-inline: -12px;
+    top: calc(50% - 15px);
+    height: 31px;
+  }
+
+  .nav-link-resume {
+    --doodle: url('/assets/nav/resume.svg');
+    --doodle-color: var(--color-red-600);
+  }
+
+  .nav-link-resume::after {
+    inset-inline: -1px;
+    top: calc(50% + 10px);
+    height: 8px;
+  }
+
+  /* Au stylo dans les pages projet, dans le style de la navbar :
+     rond = chiffre clé, vague = mots clés, étoile = résultat phare.
+     Un dessin par longueur de texte : .pen-long pour les textes longs. */
+  .pen-ring,
+  .pen-wave,
+  .pen-star {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .pen-ring::after,
+  .pen-wave::after,
+  .pen-star::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--doodle-color);
+    mask: var(--doodle) center / 100% 100% no-repeat;
+  }
+
+  .pen-ring {
+    --doodle: url('/assets/pen/ring.svg');
+    --doodle-color: var(--color-green-500);
+    margin-inline: var(--spacing-2);
+  }
+
+  .pen-ring::after {
+    inset: -4px -11px;
+  }
+
+  .pen-wave {
+    --doodle: url('/assets/pen/wave.svg');
+    --doodle-color: var(--color-red-600);
+  }
+
+  .pen-wave.pen-long {
+    --doodle: url('/assets/pen/wave-long.svg');
+  }
+
+  .pen-wave::after {
+    inset: auto 0 -6px;
+    height: 8px;
+  }
+
+  .pen-star {
+    --doodle: url('/assets/pen/star.svg');
+    --doodle-color: var(--color-yellow-500);
+  }
+
+  .pen-star.pen-long {
+    --doodle: url('/assets/pen/star-long.svg');
+  }
+
+  .pen-star::after {
+    inset-inline: -21px;
+    top: calc(50% - 34px);
+    height: 68px;
+  }
+
+  /* Collage de l'accueil : dossiers et contenu qui en sort */
+  .folder {
+    position: absolute;
+    width: 23%;
+    cursor: pointer;
+    transition: translate 0.3s ease-out, scale 0.3s ease-out;
+  }
+
+  .folder:hover,
+  .folder[aria-pressed="true"] {
+    translate: 0 calc(-1 * var(--spacing-2));
+  }
+
+  .folder[aria-pressed="true"] {
+    scale: 1.1;
+  }
+
+  .folder-link {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    padding-inline: var(--spacing-4);
+    border: 2px solid currentColor;
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-text-accent);
+    font-weight: 500;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .folder-oval {
+    position: absolute;
+    left: 18%;
+    top: 6%;
+    width: 62%;
+    height: 49%;
+    border: 5px solid var(--color-yellow-500);
+    border-radius: 50%;
+    background: var(--color-surface-accent);
+  }
+
+  .folder-pop > * {
+    animation: folder-pop 0.45s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+  }
+
+  .folder-pop > :nth-child(even) {
+    animation-delay: 0.08s;
+  }
+
+  /* Signal d'urgence LightCrowd : l'anneau se remplit, puis la lumière pulse */
+  .hold {
+    position: relative;
+    flex: none;
+    width: var(--spacing-12);
+    height: var(--spacing-12);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .hold circle {
+    stroke-width: 6;
+  }
+
+  .hold-track {
+    stroke: var(--color-border-subtle);
+  }
+
+  .hold-progress {
+    stroke: var(--color-red-600);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dashoffset 0.2s ease-out;
+  }
+
+  .hold[data-state="holding"] .hold-progress {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 2s linear;
+  }
+
+  .hold[data-state="sent"] .hold-progress {
+    stroke-dashoffset: 0;
+  }
+
+  .hold-light {
+    position: absolute;
+    inset: var(--spacing-2);
+    border-radius: inherit;
+    background: var(--color-red-300);
+    transition: background-color 0.3s, scale 0.2s;
+  }
+
+  .hold[data-state="holding"] .hold-light {
+    scale: 0.9;
+  }
+
+  .hold[data-state="sent"] .hold-light {
+    background: var(--color-red-600);
+    animation: hold-pulse 1.2s ease-out infinite;
+  }
+
+  /* Souvenir à garder ou à laisser partir (page About) */
+  .memory {
+    min-width: var(--spacing-touch);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: rotate 0.3s ease-out, scale 0.3s ease-out, opacity 0.3s ease-out, filter 0.3s ease-out;
+  }
+
+  .memory:hover {
+    rotate: 0deg;
+    scale: 1.1;
+  }
+
+  .memory[aria-pressed="true"] {
+    rotate: 20deg;
+    scale: 0.75;
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+
+  /* Recommandation : les guillemets se placent par rapport à la carte colorée
+     (valeurs Figma : 256 px et 128 px pour une carte de 579 px) */
+  .reco {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  .reco-quote {
+    position: absolute;
+    z-index: 1;
+    font-family: var(--font-quote);
+    font-weight: 400;
+    line-height: 1.2;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .reco-quote-open {
+    font-size: min(44.2cqw, 256px);
+    left: 5.35cqw;
+    top: -14cqw;
+  }
+
+  .reco-quote-close {
+    font-size: min(22.1cqw, 128px);
+    left: 87.2cqw;
+    bottom: -15.6cqw;
+  }
+
+  .quote-blue {
+    color: var(--color-text-accent);
+  }
+
+  .quote-green {
+    color: var(--color-green-300);
+  }
+
+  .reco-avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border: 1.4px solid var(--color-border-subtle);
+    border-radius: var(--radius-full);
+    transform: rotate(-1.67deg);
+  }
+
+  /* Footer : le bandeau Contact est un aplat, le motif est dans .footer-pattern */
+  .footer-dark-band {
+    background-color: light-dark(var(--color-action-default), #163743);
+    color: var(--color-text-on-action);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+
+  @media (width >=48rem) {
+    .footer-dark-band {
+      border-radius: var(--radius-section) var(--radius-section) 0 0;
+    }
+  }
+
+  .footer-dark-band .nav-link {
+    --doodle-color: var(--color-text-on-action);
+  }
+
+  .footer-pattern {
+    background-image:
+      linear-gradient(light-dark(transparent, rgb(11 33 43 / 0.57)) 0 100%),
+      linear-gradient(to bottom, var(--color-blue-700), rgb(52 109 124 / 0)),
+      url('/assets/pattern-blue.svg');
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* 5. DÉCORS ---------------------------------------------------------------- */
+@layer components {
+
+  /* Fonds */
+  .hero-grid-bg {
+    background-color: light-dark(var(--color-background), #14242c);
+    background-image:
+      radial-gradient(ellipse at center, transparent 40%, var(--color-background) 85%),
+      linear-gradient(to right, color-mix(in srgb, var(--color-text-primary) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--color-text-primary) 4%, transparent) 1px, transparent 1px);
+
+    /* 100% 100% pour le vignettage, puis la taille de la grille pour les deux autres */
+    background-size: 100% 100%, var(--spacing-6) var(--spacing-6), var(--spacing-6) var(--spacing-6);
+  }
+
+  .pattern-yellow {
+    background-image: url('/assets/pattern-yellow.svg');
+  }
+
+  .pattern-red {
+    background-image: url('/assets/pattern-red.svg');
+  }
+
+  /* Mot encadré comme une sélection Figma */
+  .figma-selection {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    padding-inline: var(--spacing-1);
+    --fill: color-mix(in srgb, var(--color-green-200) 50%, transparent);
+    background: linear-gradient(var(--fill), var(--fill)) no-repeat;
+  }
+
+  .figma-selection::before,
+  .figma-selection::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    pointer-events: none;
+    --dot: radial-gradient(circle closest-side, var(--color-green-500) 95%, transparent) no-repeat;
+    --bar: linear-gradient(var(--color-green-500), var(--color-green-500)) center / 2px 100% no-repeat;
+  }
+
+  .figma-selection::before {
+    left: -5px;
+    top: 0;
+    bottom: -8px;
+    background: var(--dot) bottom / 11px 11px, var(--bar);
+  }
+
+  .figma-selection::after {
+    right: -5px;
+    top: -8px;
+    bottom: 0;
+    background: var(--dot) top / 11px 11px, var(--bar);
+  }
+
+  /* Sommaire qui suit la lecture : défile sans barre visible */
+  .section-follow {
+    scrollbar-width: none;
+  }
+
+  /* Notes légèrement inclinées */
+  .note-tilt-pos {
+    transform: rotate(1.5deg);
+  }
+
+  .note-tilt-neg {
+    transform: rotate(-1.5deg);
+  }
+}
+
+/* Mouvement : les blocs montent et les dessins se tracent au défilement.
+   Sans prise en charge par le navigateur, tout est simplement visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw-in :is(.pen-ring, .pen-wave, .pen-star)::after {
+    animation: pen-draw 0.8s ease-out 0.4s both;
+  }
+
+  /* Cadre Figma : la sélection se tire de gauche à droite */
+  .figma-wait {
+    background-size: 0 100%;
+  }
+
+  .figma-wait::before,
+  .figma-wait::after {
+    opacity: 0;
+  }
+
+  .figma-draw {
+    animation: figma-fill 0.6s ease-in-out 0.4s both;
+  }
+
+  .figma-draw::before {
+    animation: figma-corner 0.1s 0.3s both;
+  }
+
+  .figma-draw::after {
+    animation: figma-stretch 0.6s ease-in-out 0.4s both, figma-corner 0.1s 0.3s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+
+    :is(.reveal, .draw-scroll) :is(.pen-ring, .pen-wave, .pen-star)::after {
+      animation: pen-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 80px entry 280px;
+    }
+  }
+
+  /* Sommaire : la vague se trace à chaque changement de section */
+  .section-follow .pen-wave::after {
+    animation: pen-draw 0.4s ease-out both;
+  }
+}
+
+@keyframes figma-fill {
+  from {
+    background-size: 0 100%;
   }
 
   to {
-    opacity: 1;
-    transform: scale(1) rotate(12deg);
+    background-size: 100% 100%;
   }
 }
 
-/* ─────────────────────────────────────
-   SECTION RECOMMENDATIONS / TÉMOIGNAGES
-   ───────────────────────────────────── */
-
-.recommendations-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .recommendations-grid {
-    gap: 2rem;
+@keyframes figma-corner {
+  from {
+    opacity: 0;
   }
 }
 
-.reco-card {
-  background: var(--color-base-100);
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
-  border-radius: 1.25rem;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+@keyframes figma-stretch {
+  from {
+    right: calc(100% - 6px);
+  }
 }
 
-
-.reco-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.875rem;
+@keyframes folder-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 8rem;
+  }
 }
 
-.reco-avatar {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "DM Sans", sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
-  color: #fff;
-  flex-shrink: 0;
-  letter-spacing: 0.02em;
+@keyframes hold-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--color-red-500);
+  }
+
+  to {
+    box-shadow: 0 0 0 var(--spacing-4) transparent;
+  }
 }
 
-.reco-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--spacing-12);
+  }
 }
 
-.reco-name {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: "DM Sans", sans-serif;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--color-base-content);
-  flex-wrap: wrap;
+@keyframes pen-draw {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+
+  to {
+    clip-path: inset(-4px 0 -4px 0);
+  }
 }
 
-.reco-linkedin-icon {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
+/* 6. ACCESSIBILITÉ --------------------------------------------------------- */
+/* Hors @layer : doit l'emporter sur tout le reste */
+:focus-visible {
+  outline: 3px solid var(--color-text-accent);
+  outline-offset: 2px;
 }
 
-.reco-title {
-  font-size: 0.72rem;
-  line-height: 1.4;
-  opacity: 0.6;
-  margin: 0;
+.footer-dark-band :focus-visible {
+  outline-color: var(--color-text-on-action);
 }
 
-.reco-relation {
-  font-size: 0.68rem;
-  line-height: 1.4;
-  opacity: 0.45;
-  font-style: italic;
-  margin: 0;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.reco-quote {
-  margin: 0;
-  padding-left: 1rem;
-  border-left: 2.5px solid color-mix(in oklab, var(--color-primary) 40%, transparent);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.reco-quote p {
-  font-size: 0.8rem;
-  line-height: 1.65;
-  opacity: 0.72;
-  margin: 0;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

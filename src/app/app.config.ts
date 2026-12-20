@@ -10,6 +10,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withInMemoryScrolling({
+        anchorScrolling: 'enabled', // Active le défilement vers l'ID
         scrollPositionRestoration: 'top'
       })
     )
