@@ -66,6 +66,27 @@ const UI_TEXT = {
       allProjects: 'All projects →',
       someNotes: 'Some notes',
       recommendations: 'Recommendations',
+      ai: {
+        title: 'AI, and what I do with it',
+        lead: [
+          'With AI, I build and change a prototype much faster. I can test several versions of an idea and iterate far more often.',
+          'I spend the time saved on what really matters: framing the right problem, shaping the user journey and testing with users. That is how you avoid a generic interface that fits neither the product nor its users.',
+        ],
+        points: [
+          {
+            title: 'Researching an AI agent experience',
+            text: 'At Dassault Systèmes, I contributed to the design of an AI agent and assistant for industrial platforms that handle sensitive data. My role was research: exploring the new challenges they raise, starting with conversational experience.',
+          },
+          {
+            title: 'Bringing AI into a team',
+            text: 'Shared guidelines, components documented for agents, and ways to evaluate what AI produces.',
+          },
+          {
+            title: 'Building skills for AI',
+            text: 'UX audit and user research skills, so that prototyping with AI stays grounded in real users. The field moves fast: I keep learning.',
+          },
+        ],
+      },
     },
     ticket: {
       ariaLabel: 'Availability status',
@@ -295,6 +316,27 @@ const UI_TEXT = {
       allProjects: 'Tous les projets →',
       someNotes: 'Quelques notes',
       recommendations: 'Recommandations',
+      ai: {
+        title: 'L’IA, et ce que j’en fais',
+        lead: [
+          'Avec l’IA, je construis et je modifie un prototype beaucoup plus vite. Je peux tester plusieurs versions d’une idée et itérer bien plus souvent.',
+          'Le temps gagné, je le consacre à ce qui compte vraiment\u00a0: poser le bon problème, construire le parcours utilisateur et tester avec les utilisateurs. C’est ce qui évite une interface générique, qui ne correspond ni au produit ni à ses utilisateurs.',
+        ],
+        points: [
+          {
+            title: 'Explorer l’expérience d’un agent IA',
+            text: 'Chez Dassault Systèmes, j’ai participé à la conception d’un agent et d’un assistant IA pour des plateformes industrielles aux données sensibles. Mon rôle\u00a0: la recherche, pour explorer les nouveaux enjeux qu’ils posent, à commencer par l’expérience conversationnelle.',
+          },
+          {
+            title: 'Intégrer l’IA dans une équipe',
+            text: 'Des guidelines communes, des composants documentés pour les agents et des méthodes pour évaluer ce que l’IA produit.',
+          },
+          {
+            title: 'Créer des skills pour l’IA',
+            text: 'Des skills d’audit UX et de recherche utilisateur, pour que le prototypage avec l’IA reste ancré dans les vrais besoins des utilisateurs. Le sujet évolue vite\u00a0: je continue à me former.',
+          },
+        ],
+      },
     },
     ticket: {
       ariaLabel: 'Statut de disponibilité',

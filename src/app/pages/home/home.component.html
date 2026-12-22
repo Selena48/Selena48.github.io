@@ -80,6 +80,26 @@
     </div>
   </section>
 
+  <!-- Mon regard sur l'IA -->
+  @let ai = i18n.ui().home.ai;
+  <section aria-labelledby="home-ai-title">
+    <div class="site-container site-grid gap-y-8">
+      <div class="col-span-12 lg:col-span-5 flex flex-col gap-4">
+        <h2 id="home-ai-title">{{ ai.title }}</h2>
+        @for (paragraph of ai.lead; track paragraph) {
+        <p class="text-text-secondary">{{ paragraph }}</p>
+        }      </div>
+      <ul class="col-span-12 lg:col-span-6 lg:col-start-7">
+        @for (point of ai.points; track point.title) {
+        <li class="not-first:border-t border-border-subtle py-4 first:pt-0 flex flex-col gap-1">
+          <h3 class="text-18 font-bold text-text-primary">{{ point.title }}</h3>
+          <p class="text-text-secondary">{{ point.text }}</p>
+        </li>
+        }
+      </ul>
+    </div>
+  </section>
+
   <!-- Recommandations encadrées-->
   <section aria-labelledby="home-recommendations-title" class="flex flex-col gap-8">
     <div class="site-container">
